@@ -1,5 +1,4 @@
-; void imgCvtGrayIntToDouble(const uint8_t *input, double *output, size_t n)
-; Windows x64 ABI:
+; To remember: void imgCvtGrayIntToDouble(const uint8_t *input, double *output, size_t n)
 ;   rcx = input
 ;   rdx = output
 ;   r8  = n

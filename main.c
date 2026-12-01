@@ -29,7 +29,7 @@ int main(int argc, char **argv) {
     double  *output = malloc(n * sizeof(double));
 
     if (random_mode) {
-        srand(12345); // seed so results are reproducible
+        srand(12345); // seed so results can reproduce
         for (size_t i = 0; i < n; i++) input[i] = (uint8_t)(rand() % 256);
     } else {
         printf("Enter %zu pixel values:\n", n);
@@ -51,14 +51,14 @@ int main(int argc, char **argv) {
     double avg = total / RUNS;
     printf("\nAverage over %d runs: %.6f ms (%.4f ms/pixel)\n", RUNS, avg, avg / n);
 
-    // Correctness check as required by the spec
+    // Correctness check
     int ok = 1;
     for (size_t i = 0; i < n; i++) {
         if (output[i] != (double)input[i] / 255.0) { ok = 0; break; }
     }
     printf("Correctness check: %s\n\n", ok ? "PASS" : "FAIL");
 
-    // Only print the grid in manual mode so we don't spam the console
+    // Only print the grid in manual mode so no spamming cmd
     if (!random_mode) {
         printf("Output:\n");
         for (int r = 0; r < height; r++) {
